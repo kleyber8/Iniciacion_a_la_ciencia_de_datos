@@ -1,0 +1,1077 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{248,248,248}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.94,0.16,0.16}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\BuiltInTok}[1]{#1}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.64,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\ImportTok}[1]{#1}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.00,0.00,0.00}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Análisis de los Angeles Lakers del 2008},
+  pdfauthor={Kleyber Montoya},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Análisis de los Angeles Lakers del 2008}
+\author{Kleyber Montoya}
+\date{15 de Agosto del 2025}
+
+\begin{document}
+\maketitle
+
+{
+\setcounter{tocdepth}{3}
+\tableofcontents
+}
+Los datos y la información del análisis a continuación, fueron extraidos
+del siguiente DataFrame, la data no presenta algunos datos fundamentales
+para este estudio, por ejemplo, asistencias, cantidad de partidos, más
+estadísticas defensivas, condiciones externas al juego que influencia en
+los resultados totales, puntuación totales de los partidos, tipos de
+estrategias, partidos totales jugados contra cada equipo, etc
+
+Aun así se logra apreciar las tendencias estudiadas en el trabajo que se
+presenta a continuación.
+
+\section{Base de datos}\label{base-de-datos}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(lubridate)}
+\FunctionTok{library}\NormalTok{(dplyr)}
+\FunctionTok{library}\NormalTok{(ggplot2)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{lakers}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##        date opponent game_type  time period      etype team              player result points
+## 1  20081028      POR      home 12:00      1  jump ball  OFF                                 0
+## 2  20081028      POR      home 11:39      1       shot  LAL           Pau Gasol missed      0
+## 3  20081028      POR      home 11:37      1    rebound  LAL Vladimir Radmanovic             0
+## 4  20081028      POR      home 11:25      1       shot  LAL        Derek Fisher missed      0
+## 5  20081028      POR      home 11:23      1    rebound  LAL           Pau Gasol             0
+## 6  20081028      POR      home 11:22      1       shot  LAL           Pau Gasol   made      2
+## 7  20081028      POR      home 11:22      1       foul  POR           Greg Oden             0
+## 8  20081028      POR      home 11:22      1 free throw  LAL           Pau Gasol   made      1
+## 9  20081028      POR      home 11:00      1       foul  LAL Vladimir Radmanovic             0
+## 10 20081028      POR      home 10:53      1       shot  POR   LaMarcus Aldridge   made      2
+## 11 20081028      POR      home 10:45      1       shot  LAL        Derek Fisher   made      2
+## 12 20081028      POR      home 10:32      1       shot  POR   LaMarcus Aldridge missed      0
+## 13 20081028      POR      home 10:31      1    rebound  LAL         Kobe Bryant             0
+## 14 20081028      POR      home 10:21      1       shot  LAL           Pau Gasol   made      2
+## 15 20081028      POR      home 10:04      1       shot  POR       Travis Outlaw   made      2
+## 16 20081028      POR      home 09:50      1       shot  LAL        Andrew Bynum missed      0
+## 17 20081028      POR      home 09:48      1    rebound  LAL         Kobe Bryant             0
+## 18 20081028      POR      home 09:41      1       shot  LAL           Pau Gasol   made      2
+## 19 20081028      POR      home 09:24      1       shot  POR         Brandon Roy missed      0
+## 20 20081028      POR      home 09:21      1    rebound  POR           Greg Oden             0
+## 21 20081028      POR      home 09:20      1       shot  POR           Greg Oden missed      0
+## 22 20081028      POR      home 09:20      1    rebound  POR           Greg Oden             0
+## 23 20081028      POR      home 09:20      1       foul  LAL        Andrew Bynum             0
+## 24 20081028      POR      home 09:11      1       shot  POR           Greg Oden missed      0
+## 25 20081028      POR      home 09:09      1    rebound  LAL Vladimir Radmanovic             0
+## 26 20081028      POR      home 09:04      1       foul  POR         Steve Blake             0
+## 27 20081028      POR      home 08:51      1       shot  LAL        Andrew Bynum missed      0
+## 28 20081028      POR      home 08:50      1    rebound  POR       Travis Outlaw             0
+## 29 20081028      POR      home 08:39      1       shot  POR         Brandon Roy missed      0
+## 30 20081028      POR      home 08:38      1    rebound  LAL        Andrew Bynum             0
+## 31 20081028      POR      home 08:15      1   turnover  LAL         Kobe Bryant             0
+## 32 20081028      POR      home 08:08      1       shot  POR         Brandon Roy missed      0
+## 33 20081028      POR      home 08:07      1    rebound  LAL        Derek Fisher             0
+## 34 20081028      POR      home 08:00      1       shot  LAL        Derek Fisher   made      2
+## 35 20081028      POR      home 07:49      1    timeout  POR                                 0
+## 36 20081028      POR      home 07:31      1       shot  POR           Greg Oden missed      0
+## 37 20081028      POR      home 07:30      1    rebound  POR   LaMarcus Aldridge             0
+## 38 20081028      POR      home 07:24      1       foul  POR           Greg Oden             0
+## 39 20081028      POR      home 07:24      1   turnover  POR           Greg Oden             0
+## 40 20081028      POR      home 07:24      1        sub  POR                                 0
+## 41 20081028      POR      home 07:07      1       shot  LAL           Pau Gasol   made      2
+## 42 20081028      POR      home 06:53      1   turnover  POR         Steve Blake             0
+## 43 20081028      POR      home 06:40      1       shot  LAL        Derek Fisher missed      0
+## 44 20081028      POR      home 06:39      1    rebound  POR                                 0
+## 45 20081028      POR      home 06:21      1       shot  POR       Travis Outlaw missed      0
+## 46 20081028      POR      home 06:20      1    rebound  LAL           Pau Gasol             0
+## 47 20081028      POR      home 06:05      1       shot  LAL         Kobe Bryant missed      0
+## 48 20081028      POR      home 06:04      1    rebound  POR      Joel Przybilla             0
+## 49 20081028      POR      home 05:53      1       shot  POR   LaMarcus Aldridge missed      0
+## 50 20081028      POR      home 05:52      1    rebound  POR                                 0
+## 51 20081028      POR      home 05:50      1        sub  LAL                                 0
+## 52 20081028      POR      home 05:50      1        sub  POR                                 0
+## 53 20081028      POR      home 05:40      1   turnover  POR         Brandon Roy             0
+## 54 20081028      POR      home 05:24      1       shot  LAL        Derek Fisher missed      0
+## 55 20081028      POR      home 05:22      1    rebound  POR         Brandon Roy             0
+## 56 20081028      POR      home 05:13      1       shot  POR         Steve Blake missed      0
+## 57 20081028      POR      home 05:12      1    rebound  LAL         Kobe Bryant             0
+## 58 20081028      POR      home 05:04      1       shot  LAL         Kobe Bryant   made      2
+## 59 20081028      POR      home 04:46      1       shot  POR         Brandon Roy missed      0
+## 60 20081028      POR      home 04:44      1    rebound  LAL          Lamar Odom             0
+## 61 20081028      POR      home 04:40      1       shot  LAL         Kobe Bryant missed      0
+## 62 20081028      POR      home 04:38      1    rebound  POR   LaMarcus Aldridge             0
+## 63 20081028      POR      home 04:37      1       foul  LAL         Kobe Bryant             0
+## 64 20081028      POR      home 04:14      1       shot  POR   LaMarcus Aldridge   made      2
+## 65 20081028      POR      home 04:06      1       shot  LAL Vladimir Radmanovic missed      0
+## 66 20081028      POR      home 04:05      1       shot  LAL        Andrew Bynum   made      2
+## 67 20081028      POR      home 04:05      1    rebound  LAL        Andrew Bynum             0
+## 68 20081028      POR      home 03:48      1       shot  POR      Rudy Fernandez missed      0
+## 69 20081028      POR      home 03:47      1    rebound  LAL                                 0
+## 70 20081028      POR      home 03:46      1        sub  POR                                 0
+## 71 20081028      POR      home 03:34      1       shot  LAL          Lamar Odom missed      0
+## 72 20081028      POR      home 03:32      1    rebound  POR         Brandon Roy             0
+## 73 20081028      POR      home 03:24      1       shot  POR         Steve Blake missed      0
+## 74 20081028      POR      home 03:23      1    rebound  LAL Vladimir Radmanovic             0
+## 75 20081028      POR      home 03:21      1   turnover  LAL Vladimir Radmanovic             0
+## 76 20081028      POR      home 03:09      1       shot  POR         Brandon Roy missed      0
+##                         type  x  y
+## 1                            NA NA
+## 2                       hook 23 13
+## 3                        off NA NA
+## 4                      layup 25  6
+## 5                        off NA NA
+## 6                       hook 25 10
+## 7                   shooting NA NA
+## 8                            NA NA
+## 9                   personal NA NA
+## 10                      jump 36 21
+## 11               pullup jump 30 21
+## 12                      jump 34 10
+## 13                       def NA NA
+## 14                      jump 15 17
+## 15                      jump 46  9
+## 16                      jump 21 10
+## 17                       off NA NA
+## 18                      jump 39  9
+## 19             driving layup 25  6
+## 20                       off NA NA
+## 21                     layup 25  6
+## 22                       off NA NA
+## 23                  personal NA NA
+## 24                      jump 20  9
+## 25                       def NA NA
+## 26                  personal NA NA
+## 27                      jump 26 12
+## 28                       def NA NA
+## 29                      jump 36 18
+## 30                       def NA NA
+## 31                           NA NA
+## 32                     layup 25  6
+## 33                       def NA NA
+## 34 driving finger roll layup 25  6
+## 35                   regular NA NA
+## 36                      jump 30 15
+## 37                       off NA NA
+## 38                 offensive NA NA
+## 39                           NA NA
+## 40                           NA NA
+## 41                     layup 25  6
+## 42                           NA NA
+## 43                      jump 15 23
+## 44                           NA NA
+## 45                      jump 17 23
+## 46                       def NA NA
+## 47                      jump  8  8
+## 48                       def NA NA
+## 49                      jump 31 10
+## 50                           NA NA
+## 51                           NA NA
+## 52                           NA NA
+## 53                           NA NA
+## 54             driving layup 25  6
+## 55                       def NA NA
+## 56                       3pt 47  6
+## 57                       def NA NA
+## 58             driving layup 25  6
+## 59                      jump 14 15
+## 60                       def NA NA
+## 61                     layup 25  6
+## 62                       def NA NA
+## 63                  personal NA NA
+## 64           turnaround jump 29 17
+## 65                       3pt  1  6
+## 66             putback layup 25  6
+## 67                       off NA NA
+## 68                       3pt 38 28
+## 69                           NA NA
+## 70                           NA NA
+## 71                       3pt 41 26
+## 72                       def NA NA
+## 73                       3pt 44 24
+## 74                       def NA NA
+## 75                           NA NA
+## 76                      jump 43 17
+##  [ reached 'max' / getOption("max.print") -- omitted 34548 rows ]
+\end{verbatim}
+
+Kobe Bryant fue la estrella indiscutible del equipo de los Angeles en la
+temporada 2008, con un promedio de anotación por partido de 26,8 puntos
+en temporada regular y terminó la temporada con 2945 puntos convertidos
+en temporada regular que fue el 17\% de los puntos que anotó el equipo .
+
+Presentamos la distribución de anotación que obtuvo Kobe en la
+temporada.
+
+\subsection{\texorpdfstring{\textbf{foto}}{foto}}\label{foto}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio]{https://library.sportingnews.com/2022-01/kobe-bryant-2008-finals_1u2qmxzcxktyc1wmwp2s1sllqx.jpg}}
+\caption{foto de Kobe bryant}
+\end{figure}
+
+\subsection{Estadísticas de la distribución de tiros de
+kobe}\label{estaduxedsticas-de-la-distribuciuxf3n-de-tiros-de-kobe}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{total\_anotacion\_team  }\OtherTok{\textless{}{-}}\NormalTok{ lakers }\SpecialCharTok{\%\textgreater{}\%} 
+  \FunctionTok{filter}\NormalTok{(team }\SpecialCharTok{==} \StringTok{"LAL"}\NormalTok{,}
+\NormalTok{         points }\SpecialCharTok{\textgreater{}=} \DecValTok{0}\NormalTok{ ) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{summarise}\NormalTok{(}\AttributeTok{anotacion\_lakers =} \FunctionTok{n}\NormalTok{())}
+
+\NormalTok{total\_anotacion\_kobe  }\OtherTok{\textless{}{-}}\NormalTok{ lakers }\SpecialCharTok{\%\textgreater{}\%} 
+                    \FunctionTok{filter}\NormalTok{(player }\SpecialCharTok{==} \StringTok{"Kobe Bryant"}\NormalTok{,}
+\NormalTok{                    points }\SpecialCharTok{\textgreater{}=} \DecValTok{0}\NormalTok{ ) }\SpecialCharTok{\%\textgreater{}\%}
+                    \FunctionTok{summarise}\NormalTok{(}\AttributeTok{anotacion\_kobe =} \FunctionTok{n}\NormalTok{())}
+
+\NormalTok{participacion }\OtherTok{=}\NormalTok{ total\_anotacion\_kobe }\SpecialCharTok{/}\NormalTok{ total\_anotacion\_team }\SpecialCharTok{*} \DecValTok{100}
+
+
+\NormalTok{distribucion\_total }\OtherTok{\textless{}{-}}\NormalTok{ lakers }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{filter}\NormalTok{(player }\SpecialCharTok{==} \StringTok{"Kobe Bryant"}\NormalTok{, points }\SpecialCharTok{\textgreater{}=} \DecValTok{0}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{group\_by}\NormalTok{(points) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{summarise}\NormalTok{(}\AttributeTok{totales =} \FunctionTok{n}\NormalTok{())  }
+
+\NormalTok{valores  }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\StringTok{"0pts"}\NormalTok{, }\StringTok{"1pts"}\NormalTok{, }\StringTok{"2pts"}\NormalTok{, }\StringTok{"3pts"}\NormalTok{)}
+
+
+\NormalTok{data\_distribucion }\OtherTok{\textless{}{-}} \FunctionTok{data.frame}\NormalTok{(distribucion\_total, valores)}
+
+
+
+\NormalTok{formas\_distribucion }\OtherTok{\textless{}{-}}\NormalTok{lakers }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{filter}\NormalTok{(player }\SpecialCharTok{==} \StringTok{"Kobe Bryant"}\NormalTok{, points }\SpecialCharTok{\textgreater{}=} \DecValTok{0}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%}  
+  \FunctionTok{group\_by}\NormalTok{(points, opponent) }\SpecialCharTok{\%\textgreater{}\%} 
+  \FunctionTok{summarise}\NormalTok{(}\AttributeTok{totales =} \FunctionTok{n}\NormalTok{())}
+
+
+\NormalTok{distribucion\_0  }\OtherTok{\textless{}{-}}\NormalTok{ formas\_distribucion }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{filter}\NormalTok{(points }\SpecialCharTok{==} \DecValTok{0}\NormalTok{)}
+
+\NormalTok{distribucion\_1  }\OtherTok{\textless{}{-}}\NormalTok{ formas\_distribucion }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{filter}\NormalTok{(points }\SpecialCharTok{==} \DecValTok{1}\NormalTok{)}
+
+\NormalTok{distribucion\_2  }\OtherTok{\textless{}{-}}\NormalTok{ formas\_distribucion }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{filter}\NormalTok{(points }\SpecialCharTok{==} \DecValTok{2}\NormalTok{)}
+
+\NormalTok{distribucion\_3  }\OtherTok{\textless{}{-}}\NormalTok{ formas\_distribucion }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{filter}\NormalTok{(points }\SpecialCharTok{==} \DecValTok{3}\NormalTok{)}
+
+
+\NormalTok{este\_0 }\OtherTok{\textless{}{-}}\NormalTok{ distribucion\_0 }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{filter}\NormalTok{(opponent }\SpecialCharTok{==} \StringTok{"ATL"}\SpecialCharTok{|}
+\NormalTok{                                    opponent }\SpecialCharTok{==} \StringTok{"BOS"}\SpecialCharTok{|}
+\NormalTok{                                    opponent }\SpecialCharTok{==} \StringTok{"CHA"}\SpecialCharTok{|}
+\NormalTok{                                    opponent }\SpecialCharTok{==} \StringTok{"CHI"}\SpecialCharTok{|}
+\NormalTok{                                    opponent }\SpecialCharTok{==} \StringTok{"CLE"}\SpecialCharTok{|}
+\NormalTok{                                    opponent }\SpecialCharTok{==} \StringTok{"NJN"}\SpecialCharTok{|}
+\NormalTok{                                    opponent }\SpecialCharTok{==} \StringTok{"NYK"}\SpecialCharTok{|}
+\NormalTok{                                    opponent }\SpecialCharTok{==} \StringTok{"PHI"}\SpecialCharTok{|}
+\NormalTok{                                    opponent }\SpecialCharTok{==} \StringTok{"TOR"}\SpecialCharTok{|}
+\NormalTok{                                    opponent }\SpecialCharTok{==} \StringTok{"DET"}\SpecialCharTok{|}
+\NormalTok{                                    opponent }\SpecialCharTok{==} \StringTok{"IND"}\SpecialCharTok{|}
+\NormalTok{                                    opponent }\SpecialCharTok{==} \StringTok{"MIL"}\SpecialCharTok{|}
+\NormalTok{                                    opponent }\SpecialCharTok{==} \StringTok{"ORL"}\SpecialCharTok{|}
+\NormalTok{                                    opponent }\SpecialCharTok{==} \StringTok{"MIA"}\SpecialCharTok{|}
+\NormalTok{                                    opponent }\SpecialCharTok{==} \StringTok{"WAS"}\NormalTok{)}
+
+\NormalTok{este\_1 }\OtherTok{\textless{}{-}}\NormalTok{ distribucion\_1 }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{filter}\NormalTok{(opponent }\SpecialCharTok{==} \StringTok{"ATL"}\SpecialCharTok{|}
+\NormalTok{                                      opponent }\SpecialCharTok{==} \StringTok{"BOS"}\SpecialCharTok{|}
+\NormalTok{                                      opponent }\SpecialCharTok{==} \StringTok{"CHA"}\SpecialCharTok{|}
+\NormalTok{                                      opponent }\SpecialCharTok{==} \StringTok{"CHI"}\SpecialCharTok{|}
+\NormalTok{                                      opponent }\SpecialCharTok{==} \StringTok{"CLE"}\SpecialCharTok{|}
+\NormalTok{                                      opponent }\SpecialCharTok{==} \StringTok{"NJN"}\SpecialCharTok{|}
+\NormalTok{                                      opponent }\SpecialCharTok{==} \StringTok{"NYK"}\SpecialCharTok{|}
+\NormalTok{                                      opponent }\SpecialCharTok{==} \StringTok{"PHI"}\SpecialCharTok{|}
+\NormalTok{                                      opponent }\SpecialCharTok{==} \StringTok{"TOR"}\SpecialCharTok{|}
+\NormalTok{                                      opponent }\SpecialCharTok{==} \StringTok{"DET"}\SpecialCharTok{|}
+\NormalTok{                                      opponent }\SpecialCharTok{==} \StringTok{"IND"}\SpecialCharTok{|}
+\NormalTok{                                      opponent }\SpecialCharTok{==} \StringTok{"MIL"}\SpecialCharTok{|}
+\NormalTok{                                      opponent }\SpecialCharTok{==} \StringTok{"ORL"}\SpecialCharTok{|}
+\NormalTok{                                      opponent }\SpecialCharTok{==} \StringTok{"MIA"}\SpecialCharTok{|}
+\NormalTok{                                      opponent }\SpecialCharTok{==} \StringTok{"WAS"}\NormalTok{)}
+
+
+\NormalTok{este\_2 }\OtherTok{\textless{}{-}}\NormalTok{ distribucion\_2 }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{filter}\NormalTok{(opponent }\SpecialCharTok{==} \StringTok{"ATL"}\SpecialCharTok{|}
+\NormalTok{                                      opponent }\SpecialCharTok{==} \StringTok{"BOS"}\SpecialCharTok{|}
+\NormalTok{                                      opponent }\SpecialCharTok{==} \StringTok{"CHA"}\SpecialCharTok{|}
+\NormalTok{                                      opponent }\SpecialCharTok{==} \StringTok{"CHI"}\SpecialCharTok{|}
+\NormalTok{                                      opponent }\SpecialCharTok{==} \StringTok{"CLE"}\SpecialCharTok{|}
+\NormalTok{                                      opponent }\SpecialCharTok{==} \StringTok{"NJN"}\SpecialCharTok{|}
+\NormalTok{                                      opponent }\SpecialCharTok{==} \StringTok{"NYK"}\SpecialCharTok{|}
+\NormalTok{                                      opponent }\SpecialCharTok{==} \StringTok{"PHI"}\SpecialCharTok{|}
+\NormalTok{                                      opponent }\SpecialCharTok{==} \StringTok{"TOR"}\SpecialCharTok{|}
+\NormalTok{                                      opponent }\SpecialCharTok{==} \StringTok{"DET"}\SpecialCharTok{|}
+\NormalTok{                                      opponent }\SpecialCharTok{==} \StringTok{"IND"}\SpecialCharTok{|}
+\NormalTok{                                      opponent }\SpecialCharTok{==} \StringTok{"MIL"}\SpecialCharTok{|}
+\NormalTok{                                      opponent }\SpecialCharTok{==} \StringTok{"ORL"}\SpecialCharTok{|}
+\NormalTok{                                      opponent }\SpecialCharTok{==} \StringTok{"MIA"}\SpecialCharTok{|}
+\NormalTok{                                      opponent }\SpecialCharTok{==} \StringTok{"WAS"}\NormalTok{)}
+
+
+\NormalTok{este\_3 }\OtherTok{\textless{}{-}}\NormalTok{ distribucion\_3 }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{filter}\NormalTok{(opponent }\SpecialCharTok{==} \StringTok{"ATL"}\SpecialCharTok{|}
+\NormalTok{                                      opponent }\SpecialCharTok{==} \StringTok{"BOS"}\SpecialCharTok{|}
+\NormalTok{                                      opponent }\SpecialCharTok{==} \StringTok{"CHA"}\SpecialCharTok{|}
+\NormalTok{                                      opponent }\SpecialCharTok{==} \StringTok{"CHI"}\SpecialCharTok{|}
+\NormalTok{                                      opponent }\SpecialCharTok{==} \StringTok{"CLE"}\SpecialCharTok{|}
+\NormalTok{                                      opponent }\SpecialCharTok{==} \StringTok{"NJN"}\SpecialCharTok{|}
+\NormalTok{                                      opponent }\SpecialCharTok{==} \StringTok{"NYK"}\SpecialCharTok{|}
+\NormalTok{                                      opponent }\SpecialCharTok{==} \StringTok{"PHI"}\SpecialCharTok{|}
+\NormalTok{                                      opponent }\SpecialCharTok{==} \StringTok{"TOR"}\SpecialCharTok{|}
+\NormalTok{                                      opponent }\SpecialCharTok{==} \StringTok{"DET"}\SpecialCharTok{|}
+\NormalTok{                                      opponent }\SpecialCharTok{==} \StringTok{"IND"}\SpecialCharTok{|}
+\NormalTok{                                      opponent }\SpecialCharTok{==} \StringTok{"MIL"}\SpecialCharTok{|}
+\NormalTok{                                      opponent }\SpecialCharTok{==} \StringTok{"ORL"}\SpecialCharTok{|}
+\NormalTok{                                      opponent }\SpecialCharTok{==} \StringTok{"MIA"}\SpecialCharTok{|}
+\NormalTok{                                      opponent }\SpecialCharTok{==} \StringTok{"WAS"}\NormalTok{)}
+
+
+\NormalTok{oeste\_0  }\OtherTok{\textless{}{-}}\NormalTok{ distribucion\_0 }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{filter}\NormalTok{(opponent }\SpecialCharTok{==} \StringTok{"DAL"}\SpecialCharTok{|}
+\NormalTok{                                        opponent }\SpecialCharTok{==} \StringTok{"DEN"}\SpecialCharTok{|}
+\NormalTok{                                        opponent }\SpecialCharTok{==} \StringTok{"GSW"}\SpecialCharTok{|}
+\NormalTok{                                        opponent }\SpecialCharTok{==} \StringTok{"HOU"}\SpecialCharTok{|}
+\NormalTok{                                        opponent }\SpecialCharTok{==} \StringTok{"LAC"}\SpecialCharTok{|}
+\NormalTok{                                        opponent }\SpecialCharTok{==} \StringTok{"MEM"}\SpecialCharTok{|}
+\NormalTok{                                        opponent }\SpecialCharTok{==} \StringTok{"MIN"}\SpecialCharTok{|}
+\NormalTok{                                        opponent }\SpecialCharTok{==} \StringTok{"NOH"}\SpecialCharTok{|}
+\NormalTok{                                        opponent }\SpecialCharTok{==} \StringTok{"OKC"}\SpecialCharTok{|}
+\NormalTok{                                        opponent }\SpecialCharTok{==} \StringTok{"PHX"}\SpecialCharTok{|}
+\NormalTok{                                        opponent }\SpecialCharTok{==} \StringTok{"POR"}\SpecialCharTok{|}
+\NormalTok{                                        opponent }\SpecialCharTok{==} \StringTok{"SAC"}\SpecialCharTok{|}
+\NormalTok{                                        opponent }\SpecialCharTok{==} \StringTok{"SAS"}\SpecialCharTok{|}
+\NormalTok{                                        opponent }\SpecialCharTok{==} \StringTok{"UTA"}\NormalTok{)}
+
+\NormalTok{oeste\_1  }\OtherTok{\textless{}{-}}\NormalTok{ distribucion\_1 }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{filter}\NormalTok{(opponent }\SpecialCharTok{==} \StringTok{"DAL"}\SpecialCharTok{|}
+\NormalTok{                                        opponent }\SpecialCharTok{==} \StringTok{"DEN"}\SpecialCharTok{|}
+\NormalTok{                                        opponent }\SpecialCharTok{==} \StringTok{"GSW"}\SpecialCharTok{|}
+\NormalTok{                                        opponent }\SpecialCharTok{==} \StringTok{"HOU"}\SpecialCharTok{|}
+\NormalTok{                                        opponent }\SpecialCharTok{==} \StringTok{"LAC"}\SpecialCharTok{|}
+\NormalTok{                                        opponent }\SpecialCharTok{==} \StringTok{"MEM"}\SpecialCharTok{|}
+\NormalTok{                                        opponent }\SpecialCharTok{==} \StringTok{"MIN"}\SpecialCharTok{|}
+\NormalTok{                                        opponent }\SpecialCharTok{==} \StringTok{"NOH"}\SpecialCharTok{|}
+\NormalTok{                                        opponent }\SpecialCharTok{==} \StringTok{"OKC"}\SpecialCharTok{|}
+\NormalTok{                                        opponent }\SpecialCharTok{==} \StringTok{"PHX"}\SpecialCharTok{|}
+\NormalTok{                                        opponent }\SpecialCharTok{==} \StringTok{"POR"}\SpecialCharTok{|}
+\NormalTok{                                        opponent }\SpecialCharTok{==} \StringTok{"SAC"}\SpecialCharTok{|}
+\NormalTok{                                        opponent }\SpecialCharTok{==} \StringTok{"SAS"}\SpecialCharTok{|}
+\NormalTok{                                        opponent }\SpecialCharTok{==} \StringTok{"UTA"}\NormalTok{)}
+  
+\NormalTok{oeste\_2  }\OtherTok{\textless{}{-}}\NormalTok{ distribucion\_2 }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{filter}\NormalTok{(opponent }\SpecialCharTok{==} \StringTok{"DAL"}\SpecialCharTok{|}
+\NormalTok{                                        opponent }\SpecialCharTok{==} \StringTok{"DEN"}\SpecialCharTok{|}
+\NormalTok{                                        opponent }\SpecialCharTok{==} \StringTok{"GSW"}\SpecialCharTok{|}
+\NormalTok{                                        opponent }\SpecialCharTok{==} \StringTok{"HOU"}\SpecialCharTok{|}
+\NormalTok{                                        opponent }\SpecialCharTok{==} \StringTok{"LAC"}\SpecialCharTok{|}
+\NormalTok{                                        opponent }\SpecialCharTok{==} \StringTok{"MEM"}\SpecialCharTok{|}
+\NormalTok{                                        opponent }\SpecialCharTok{==} \StringTok{"MIN"}\SpecialCharTok{|}
+\NormalTok{                                        opponent }\SpecialCharTok{==} \StringTok{"NOH"}\SpecialCharTok{|}
+\NormalTok{                                        opponent }\SpecialCharTok{==} \StringTok{"OKC"}\SpecialCharTok{|}
+\NormalTok{                                        opponent }\SpecialCharTok{==} \StringTok{"PHX"}\SpecialCharTok{|}
+\NormalTok{                                        opponent }\SpecialCharTok{==} \StringTok{"POR"}\SpecialCharTok{|}
+\NormalTok{                                        opponent }\SpecialCharTok{==} \StringTok{"SAC"}\SpecialCharTok{|}
+\NormalTok{                                        opponent }\SpecialCharTok{==} \StringTok{"SAS"}\SpecialCharTok{|}
+\NormalTok{                                        opponent }\SpecialCharTok{==} \StringTok{"UTA"}\NormalTok{) }
+  
+\NormalTok{oeste\_3  }\OtherTok{\textless{}{-}}\NormalTok{ distribucion\_3 }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{filter}\NormalTok{(opponent }\SpecialCharTok{==} \StringTok{"DAL"}\SpecialCharTok{|}
+\NormalTok{                                        opponent }\SpecialCharTok{==} \StringTok{"DEN"}\SpecialCharTok{|}
+\NormalTok{                                        opponent }\SpecialCharTok{==} \StringTok{"GSW"}\SpecialCharTok{|}
+\NormalTok{                                        opponent }\SpecialCharTok{==} \StringTok{"HOU"}\SpecialCharTok{|}
+\NormalTok{                                        opponent }\SpecialCharTok{==} \StringTok{"LAC"}\SpecialCharTok{|}
+\NormalTok{                                        opponent }\SpecialCharTok{==} \StringTok{"MEM"}\SpecialCharTok{|}
+\NormalTok{                                        opponent }\SpecialCharTok{==} \StringTok{"MIN"}\SpecialCharTok{|}
+\NormalTok{                                        opponent }\SpecialCharTok{==} \StringTok{"NOH"}\SpecialCharTok{|}
+\NormalTok{                                        opponent }\SpecialCharTok{==} \StringTok{"OKC"}\SpecialCharTok{|}
+\NormalTok{                                        opponent }\SpecialCharTok{==} \StringTok{"PHX"}\SpecialCharTok{|}
+\NormalTok{                                        opponent }\SpecialCharTok{==} \StringTok{"POR"}\SpecialCharTok{|}
+\NormalTok{                                        opponent }\SpecialCharTok{==} \StringTok{"SAC"}\SpecialCharTok{|}
+\NormalTok{                                        opponent }\SpecialCharTok{==} \StringTok{"SAS"}\SpecialCharTok{|}
+\NormalTok{                                        opponent }\SpecialCharTok{==} \StringTok{"UTA"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\subsubsection{Gráficos de la distribución total de los tiros de Kobe
+Bryant}\label{gruxe1ficos-de-la-distribuciuxf3n-total-de-los-tiros-de-kobe-bryant}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{los\_porcentajes }\OtherTok{\textless{}{-}}\NormalTok{ data\_distribucion }\SpecialCharTok{\%\textgreater{}\%} 
+  \FunctionTok{group\_by}\NormalTok{(totales, valores) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{count}\NormalTok{() }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{ungroup}\NormalTok{() }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{porcentaje =}\NormalTok{ totales }\SpecialCharTok{/} \FunctionTok{sum}\NormalTok{(totales) }\SpecialCharTok{*} \DecValTok{100}\NormalTok{)}
+
+
+\FunctionTok{ggplot}\NormalTok{(}\AttributeTok{data =}\NormalTok{ los\_porcentajes,}
+       \FunctionTok{aes}\NormalTok{(}\AttributeTok{x =} \StringTok{""}\NormalTok{, }\AttributeTok{y =}\NormalTok{ porcentaje, }\AttributeTok{fill =}\NormalTok{ valores)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_bar}\NormalTok{(}\AttributeTok{stat =} \StringTok{"identity"}\NormalTok{) }\SpecialCharTok{+} 
+  \FunctionTok{geom\_text}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{label =} \FunctionTok{paste0}\NormalTok{(}\FunctionTok{round}\NormalTok{(porcentaje,),}\StringTok{"\%"}\NormalTok{)),}
+            \AttributeTok{position =} \FunctionTok{position\_stack}\NormalTok{(}\AttributeTok{vjust =} \FloatTok{0.5}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{coord\_polar}\NormalTok{(}\AttributeTok{theta =} \StringTok{"y"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{theme\_void}\NormalTok{() }\SpecialCharTok{+} 
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{title =} \StringTok{"Distribucion "}\NormalTok{, }\AttributeTok{subtitle =} \StringTok{"de los tiros de kobe"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{theme}\NormalTok{(}\AttributeTok{plot.title =} \FunctionTok{element\_text}\NormalTok{(}\AttributeTok{size =} \DecValTok{25}\NormalTok{, }\AttributeTok{family =} \StringTok{"serif"}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{theme}\NormalTok{(}\AttributeTok{plot.subtitle =} \FunctionTok{element\_text}\NormalTok{(}\AttributeTok{size =} \DecValTok{15}\NormalTok{, }\AttributeTok{family =} \StringTok{"serif"}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{index_files/figure-latex/unnamed-chunk-4-1.pdf}}
+
+Kobe obtuvo un 59\% de acciones que no concluyeron en puntos y su
+acciones nos muestran que el tiro de campo era la primera opción a la
+hora de generar ofensiva con un 22\% sobre los demás tiros como los
+tiros libres con un 15\% y los triples con un 4\% siendo la acción menos
+destacada de su arsenal.
+
+\subsection{Acciones de Kobe que no terminaron en conversión de
+puntos}\label{acciones-de-kobe-que-no-terminaron-en-conversiuxf3n-de-puntos}
+
+Kobe siendo la pieza fundamental del equipo angelino, con la
+responsabilidad que eso conlleva erró una cantidad de tiros
+consideblamente notable, teniendo un mayor margen de error contra los
+equipos de la conferencia oeste con respecto con la que tuvo contra los
+equipos del este, analisando todos las participaciones en el total de
+partidos contra cada equipo y no de manera individual.
+
+Tuvo una media de acciones que no se convirtieron en puntos contra los
+equipos del este, de 45 participaciones que no cuncluyeron en puntos y
+obtuvo una media de acciones que no se convirtieron en puntos contra los
+equipos del oeste, de 76 participaciones que no concluyeron en puntos
+
+\subsubsection{Graficos de las acciones de Kobe Bryant que no terminaron
+en conversión de
+puntos}\label{graficos-de-las-acciones-de-kobe-bryant-que-no-terminaron-en-conversiuxf3n-de-puntos}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{ggplot}\NormalTok{(}\AttributeTok{data =}\NormalTok{ este\_0, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ opponent, }\AttributeTok{y =}\NormalTok{ totales, }\AttributeTok{color =}\NormalTok{ opponent, }\AttributeTok{fill =}\NormalTok{ opponent)) }\SpecialCharTok{+} 
+  \FunctionTok{geom\_point}\NormalTok{(}\AttributeTok{size =} \DecValTok{5}\NormalTok{, }\AttributeTok{shape =} \DecValTok{19}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{title =} \StringTok{"distribucion "}\NormalTok{, }\AttributeTok{subtitle =} \StringTok{"de acciones que no terminaron en punto en el este"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{theme}\NormalTok{(}\AttributeTok{plot.title =} \FunctionTok{element\_text}\NormalTok{(}\AttributeTok{size =} \DecValTok{25}\NormalTok{, }\AttributeTok{family =} \StringTok{"serif"}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{theme}\NormalTok{(}\AttributeTok{plot.subtitle =} \FunctionTok{element\_text}\NormalTok{(}\AttributeTok{size =} \DecValTok{10}\NormalTok{, }\AttributeTok{family =} \StringTok{"serif"}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{index_files/figure-latex/unnamed-chunk-5-1.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{ggplot}\NormalTok{(}\AttributeTok{data =}\NormalTok{ oeste\_0, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ opponent, }\AttributeTok{y =}\NormalTok{ totales, }\AttributeTok{color =}\NormalTok{ opponent, }\AttributeTok{fill =}\NormalTok{ opponent)) }\SpecialCharTok{+} 
+  \FunctionTok{geom\_point}\NormalTok{(}\AttributeTok{size =} \DecValTok{5}\NormalTok{, }\AttributeTok{shape =} \DecValTok{15}\NormalTok{)  }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{title =} \StringTok{"distribucion "}\NormalTok{, }\AttributeTok{subtitle =} \StringTok{"de acciones que no terminaron en punto en el oeste"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{theme}\NormalTok{(}\AttributeTok{plot.title =} \FunctionTok{element\_text}\NormalTok{(}\AttributeTok{size =} \DecValTok{25}\NormalTok{, }\AttributeTok{family =} \StringTok{"serif"}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{theme}\NormalTok{(}\AttributeTok{plot.subtitle =} \FunctionTok{element\_text}\NormalTok{(}\AttributeTok{size =} \DecValTok{15}\NormalTok{, }\AttributeTok{family =} \StringTok{"serif"}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{index_files/figure-latex/unnamed-chunk-5-2.pdf}}
+
+La mínima cantidad de acciones que no se convirtieron en puntos en la
+conferencia este fue de 25 contra el equipo de los Charlotte Bobcats y
+la máxima cantidad de acciones que no se convirtieron en puntos en la
+conferencia este fue de 68 contra el equipo de los Orlando Magic.
+
+Observamos que la mínima cantidad de acciones que no se convirtieron en
+puntos fue contra un equipo no contendiente a competir en los playoffs y
+la máxima cantidad de acciones que no se convirtieron en puntos fue
+contra un equipo contendiente a llevarse el campeonato de la NBA.
+
+La mínima cantidad de acciones que no se convirtieron en puntos en la
+conferencia oeste fue de 39 contra el equipo de los Utah Jazz y la
+máxima cantidad de acciones que no se convirtieron en puntos en la
+conferencia este fue de 101 contra el equipo de los Portland Trail
+Blazers.
+
+Observamos que la mínima cantidad de acciones que no se convirtieron en
+puntos fue contra un equipo no contendiente a competir en los playoffs
+pero mas competitivo con respecto a una parte de los equipos del este
+por su defenza considerablemente buena que hacia a el equipo un fuerte
+rival y la maxima cantidad de acciones que no se convirtieron en puntos
+fue contra un equipo no contendiente a llevarse el campeonato de la NBA
+pero con una gran prantilla competitiva con una muy buena defenza.
+
+conclusión a mayor exigencia en los partidos Kobe tomaba mayores
+responsabilidades de ser el, el que concluyera los partidos y a más
+participación mayor margen de equivocación, tambien observamos que en
+ese momento la NBA todavía estaba adaptando a la conferencia este para
+que sea igual de competitiva que el oeste .
+
+\subsection{\texorpdfstring{\textbf{Fotos}}{Fotos}}\label{fotos}
+
+\pandocbounded{\includegraphics[keepaspectratio]{https://tse1.mm.bing.net/th/id/OIP.bUKutR-NkGoor4-NyslS1gAAAA?r=0&rs=1&pid=ImgDetMain&o=7&rm=3}},
+\pandocbounded{\includegraphics[keepaspectratio]{https://www.bing.com/th/id/OIP.ZK3y7bxdQBV7CVfDfp2lqgHaHM?w=222&h=211&c=8&rs=1&qlt=90&o=6&cb=thwsc4&dpr=1.3&pid=3.1&rm=2}}
+
+\pandocbounded{\includegraphics[keepaspectratio]{https://www.bing.com/th/id/OIP.tNhiZvAOJCIr_ub13X5LygHaEK?w=281&h=211&c=8&rs=1&qlt=90&o=6&cb=thwsc4&dpr=1.3&pid=3.1&rm=2}},
+\pandocbounded{\includegraphics[keepaspectratio]{https://www.bing.com/th/id/OIP.tRUGY89oaqA2IpQSfO4p5gHaEK?w=259&h=211&c=8&rs=1&qlt=90&o=6&cb=thwsc4&dpr=1.3&pid=3.1&rm=2}}
+
+\subsection{Acciones de Kobe que terminaron en conversión de tiros
+libres}\label{acciones-de-kobe-que-terminaron-en-conversiuxf3n-de-tiros-libres}
+
+Kobe Bryant tuvo una media de conversión de tiros libres anotados en la
+conferencia este fue de, 10,26 tiros libres en la totalidad de partidos
+contra cada equipo y la media que tuvo de conversión de tiros libres
+anotados en la conferencia oeste fue de, 21,07 tiros libres en la
+totalidad de partidos contra cada equipo.
+
+\subsubsection{Graficos de las acciones de Kobe que terminaron en
+conversión de tiros
+libres}\label{graficos-de-las-acciones-de-kobe-que-terminaron-en-conversiuxf3n-de-tiros-libres}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{ggplot}\NormalTok{(}\AttributeTok{data =}\NormalTok{ este\_1, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ opponent, }\AttributeTok{y =}\NormalTok{ totales, }\AttributeTok{fill =}\NormalTok{ opponent)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_bar}\NormalTok{(}\AttributeTok{stat =} \StringTok{"identity"}\NormalTok{)}\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{title =} \StringTok{"distribucion "}\NormalTok{, }\AttributeTok{subtitle =} \StringTok{"de acciones que terminaron en tiros libres en el este"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{theme}\NormalTok{(}\AttributeTok{plot.title =} \FunctionTok{element\_text}\NormalTok{(}\AttributeTok{size =} \DecValTok{25}\NormalTok{, }\AttributeTok{family =} \StringTok{"serif"}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{theme}\NormalTok{(}\AttributeTok{plot.subtitle =} \FunctionTok{element\_text}\NormalTok{(}\AttributeTok{size =} \DecValTok{10}\NormalTok{, }\AttributeTok{family =} \StringTok{"serif"}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{index_files/figure-latex/unnamed-chunk-6-1.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{ggplot}\NormalTok{(}\AttributeTok{data =}\NormalTok{ oeste\_1, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ opponent, }\AttributeTok{y =}\NormalTok{ totales, }\AttributeTok{fill =}\NormalTok{ opponent)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_bar}\NormalTok{(}\AttributeTok{stat =} \StringTok{"identity"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{title =} \StringTok{"distribucion "}\NormalTok{, }\AttributeTok{subtitle =} \StringTok{"de acciones que terminaron tiros libres en el oeste"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{theme}\NormalTok{(}\AttributeTok{plot.title =} \FunctionTok{element\_text}\NormalTok{(}\AttributeTok{size =} \DecValTok{25}\NormalTok{, }\AttributeTok{family =} \StringTok{"serif"}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{theme}\NormalTok{(}\AttributeTok{plot.subtitle =} \FunctionTok{element\_text}\NormalTok{(}\AttributeTok{size =} \DecValTok{10}\NormalTok{, }\AttributeTok{family =} \StringTok{"serif"}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{index_files/figure-latex/unnamed-chunk-6-2.pdf}}
+
+La mínima cantidad de tiros libres que Kobe le anoto a un equipo de la
+conferencia oeste fue de, un tiro libre anotado contra la plantilla de
+los Charllote Bobcats y la máxima cantidad de tiros libre que Kobe anoto
+a un equipo de la conferencia este fue de, 23 contra el equipo Indiana
+Pacers.
+
+Aqui presenciamos que los tiros libres depende de la participación del
+jugador, lo que podemos concluir que Kobe tuvo una mayor participación
+ofensiva en los enfretamientos que obtuvo contra los Indiana Pacers
+
+La mínima cantidad de tiros libres que Kobe le anoto a un equipo de la
+conferencia oeste fue de, 12 tiros libres anotados contra el equipo
+Golden State Warriors y la mayor cantidad de tiros libres que Kobe anoto
+a un equipo de la conferencia oeste fue de, 32 contra el equipo Denver
+Nuggets.
+
+Las estadísticas de los tiros libres de Kobe Bryant nos enseña contra
+cual equipo de la conferencia oeste tuvo mayor participación en la
+ofensiva refiriendonos a los tiros libres.
+
+Hoy en dia esa cantidad queda de tiros libres no son los
+correspondientes a una estrella de la altura de Kobe Bryant, porque en
+la actualidad el reglamento hace el juego menos fisicos y favoreciendo a
+los jugadores en el lado ofensivo de la cancha que en la decada de los
+2000 en la cual Kobe tuvo su Prime y sin embargo sigue siendo una gran
+cantidad de tiros libres que tomo en esa temporada a consideración de
+las demás estrellas de esa época.
+
+\subsection{\texorpdfstring{\textbf{Fotos}}{Fotos}}\label{fotos-1}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio]{https://www.bing.com/th/id/OIP.o-7gFiCf3xzuYx1pRWNcHgHaHa?w=207&h=211&c=8&rs=1&qlt=90&o=6&cb=thwsc4&dpr=1.3&pid=3.1&rm=2}}
+\caption{foto de los Indiana Pacers}
+\end{figure}
+
+\pandocbounded{\includegraphics[keepaspectratio]{https://www.bing.com/th/id/OIP.EAbnEgzD_ssahrZ8BVWtmwHaEK?w=260&h=211&c=8&rs=1&qlt=90&o=6&cb=thwsc4&dpr=1.3&pid=3.1&rm=2}},
+\pandocbounded{\includegraphics[keepaspectratio]{https://www.bing.com/th/id/OIP.RgOQlAcPEbtE--OGDlZEywHaHa?w=192&h=211&c=8&rs=1&qlt=90&o=6&cb=thwsc4&dpr=1.3&pid=3.1&rm=2}}
+
+\subsection{Acciones de Kobe que terminaron en tiros de campo o de dos
+puntos}\label{acciones-de-kobe-que-terminaron-en-tiros-de-campo-o-de-dos-puntos}
+
+La media de los tiros de campo que anoto Kobe contra los equipos de la
+conferencia este es de, 15,2 tiros de campo concretados teniendo en
+cuenta que se toman las estadísticas de los partidos totales contra cada
+equipo y la media de los tiros de campo contra los equipos de la
+conferencia oeste es de, 29,78 tiros de campo concretados en la
+totalidad de partidos contra cada equipo.
+
+\subsection{Graficos de las acciones de Kobe que concluyeron en tiros de
+campo}\label{graficos-de-las-acciones-de-kobe-que-concluyeron-en-tiros-de-campo}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{ggplot}\NormalTok{(}\AttributeTok{data =}\NormalTok{ este\_2, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ opponent, }\AttributeTok{y =}\NormalTok{ totales, }\AttributeTok{color =}\NormalTok{ opponent, }\AttributeTok{fill =}\NormalTok{ opponent)) }\SpecialCharTok{+} 
+  \FunctionTok{geom\_point}\NormalTok{(}\AttributeTok{size =} \DecValTok{5}\NormalTok{, }\AttributeTok{shape =} \DecValTok{25}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{title =} \StringTok{"distribucion "}\NormalTok{, }\AttributeTok{subtitle =} \StringTok{"de tiros de dos en el este"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{theme}\NormalTok{(}\AttributeTok{plot.title =} \FunctionTok{element\_text}\NormalTok{(}\AttributeTok{size =} \DecValTok{25}\NormalTok{, }\AttributeTok{family =} \StringTok{"serif"}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{theme}\NormalTok{(}\AttributeTok{plot.subtitle =} \FunctionTok{element\_text}\NormalTok{(}\AttributeTok{size =} \DecValTok{15}\NormalTok{, }\AttributeTok{family =} \StringTok{"serif"}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{index_files/figure-latex/unnamed-chunk-7-1.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{ggplot}\NormalTok{(}\AttributeTok{data =}\NormalTok{ oeste\_2, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ opponent, }\AttributeTok{y =}\NormalTok{ totales, }\AttributeTok{color =}\NormalTok{ opponent, }\AttributeTok{fill =}\NormalTok{ opponent)) }\SpecialCharTok{+} 
+  \FunctionTok{geom\_point}\NormalTok{(}\AttributeTok{size =} \DecValTok{5}\NormalTok{, }\AttributeTok{shape =} \DecValTok{22}\NormalTok{)  }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{title =} \StringTok{"distribucion "}\NormalTok{, }\AttributeTok{subtitle =} \StringTok{"de tiros de dos en el oeste"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{theme}\NormalTok{(}\AttributeTok{plot.title =} \FunctionTok{element\_text}\NormalTok{(}\AttributeTok{size =} \DecValTok{25}\NormalTok{, }\AttributeTok{family =} \StringTok{"serif"}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{theme}\NormalTok{(}\AttributeTok{plot.subtitle =} \FunctionTok{element\_text}\NormalTok{(}\AttributeTok{size =} \DecValTok{15}\NormalTok{, }\AttributeTok{family =} \StringTok{"serif"}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{index_files/figure-latex/unnamed-chunk-7-2.pdf}}
+
+Al equipo de la conferencia este que Kobe le anoto menos tiros de campo
+fue el equipo de los New Jersey Nets con un total de 7 tiros de campo
+concretados y al equipo de la conferencia este que Kobe le anoto la
+mayor cantidad de tiros de campo fue el equipo de los New York Knicks
+con un total de 27 tiros de campo convertidos.
+
+Los totales de máximo y mínimo de tiros de campo que Kobe tuvo contra
+los equipos del este son generalmente bajos teniendo en conciencia en
+que enn la decada de los 2000 los tiros de campo eran la primera opción
+para los jugadores ofensivos y mas uno como Kobe que esos eran sus tiros
+caracteristicos, pero se parpa esa baja frecuencia de anotación por la
+poca competitividad que habian en estos equipos que resultaba en
+partidos donde no se necesitaba tanto la presencia de Kobe en pista.
+
+La mínima cantidad de tiros de campo que Kobe anoto en contra de un
+equipo de la conferencia oeste fue de, 15 tiros de campo concretados
+contra la plantilla de los Utah Jazz y la máxima cantidad de tiros de
+campo que Kobe anoto en contra de un equipo de la conferencia oeste fue
+de, 40 tiros de campo concretados contra el equipo Denver Nuggets.
+
+La presencia de Kobe contra equipo de su misma conferencia era notable y
+se evidencia en los datos de tiros de campo como por ejemplo en partidos
+como en contra de los Denver Nuggets.
+
+Este era los tiros predilectos de este jugador sin duda alguna y se
+observa en sus estadísticas que eran el pan de cada día.
+
+\subsection{\texorpdfstring{\textbf{Fotos}}{Fotos}}\label{fotos-2}
+
+\pandocbounded{\includegraphics[keepaspectratio]{https://www.bing.com/th/id/OIP.OrqevakXtJ9CAX1i3RTBZwAAAA?w=170&h=211&c=8&rs=1&qlt=90&o=6&cb=thwsc4&dpr=1.3&pid=3.1&rm=2}},
+\pandocbounded{\includegraphics[keepaspectratio]{https://www.bing.com/th/id/OIP.Z9pb1TalffXZtv78ekE6zAHaGL?w=240&h=211&c=8&rs=1&qlt=90&o=6&cb=thwsc4&dpr=1.3&pid=3.1&rm=2}}
+
+\subsection{Acciones ofensivas de Kobe que terminaron en triples o tiros
+de 3
+puntos}\label{acciones-ofensivas-de-kobe-que-terminaron-en-triples-o-tiros-de-3-puntos}
+
+Los promedios de Kobe Bryant de triples actualmente son muy bajos,
+porque para un escolta como el los promedios serian por lo mínimo 10
+intentados por juegos, cabe informar que el promedio de triples
+realizados por Kobe aunmenta con el tiempo y se vuelve una opción
+principal en la ofensiva del escolta angelino.
+
+los promedios de triples de Kobe contra los equipos de la conferencia
+este es de, 2,73 triples concretados en los juegos totales contra cada
+equipo y el promedio de triples contra los equipos de la conferencia
+oeste es de, 5 triples concretados en los juegos totales contra cada
+equipo.
+
+\subsubsection{Graficos de las acciones de Kobe que acabaron en
+triples}\label{graficos-de-las-acciones-de-kobe-que-acabaron-en-triples}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{ggplot}\NormalTok{(}\AttributeTok{data =}\NormalTok{ este\_3, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ opponent, }\AttributeTok{y =}\NormalTok{ totales, }\AttributeTok{fill =}\NormalTok{ opponent)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_bar}\NormalTok{(}\AttributeTok{stat =} \StringTok{"identity"}\NormalTok{)}\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{title =} \StringTok{"distribucion "}\NormalTok{, }\AttributeTok{subtitle =} \StringTok{"de tiros de dos en el este"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{theme}\NormalTok{(}\AttributeTok{plot.title =} \FunctionTok{element\_text}\NormalTok{(}\AttributeTok{size =} \DecValTok{25}\NormalTok{, }\AttributeTok{family =} \StringTok{"serif"}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{theme}\NormalTok{(}\AttributeTok{plot.subtitle =} \FunctionTok{element\_text}\NormalTok{(}\AttributeTok{size =} \DecValTok{15}\NormalTok{, }\AttributeTok{family =} \StringTok{"serif"}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{index_files/figure-latex/unnamed-chunk-8-1.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{ggplot}\NormalTok{(}\AttributeTok{data =}\NormalTok{ oeste\_3, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ opponent, }\AttributeTok{y =}\NormalTok{ totales, }\AttributeTok{fill =}\NormalTok{ opponent)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_bar}\NormalTok{(}\AttributeTok{stat =} \StringTok{"identity"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{title =} \StringTok{"distribucion "}\NormalTok{, }\AttributeTok{subtitle =} \StringTok{"de tiros de tres en el oeste"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{theme}\NormalTok{(}\AttributeTok{plot.title =} \FunctionTok{element\_text}\NormalTok{(}\AttributeTok{size =} \DecValTok{25}\NormalTok{, }\AttributeTok{family =} \StringTok{"serif"}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{theme}\NormalTok{(}\AttributeTok{plot.subtitle =} \FunctionTok{element\_text}\NormalTok{(}\AttributeTok{size =} \DecValTok{15}\NormalTok{, }\AttributeTok{family =} \StringTok{"serif"}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{index_files/figure-latex/unnamed-chunk-8-2.pdf}}
+
+La mínima cantidad de triples que Kobe le anoto a un equipo de la
+conferencia este es de, un triple convertido a los equipos Washington
+Wizards, Milwaukee Bucks, Cleveland Cavaliers y Indiana Pacers en el
+total de partidos jugados contra cada equipo y la máxima cantidad de
+triples que Kobe le anoto a un equipo de la coferencia este es de, 5
+triples convertidos a los equipos Boston Celtics y Chicago Bulls.
+
+Kobe le anoto la mayor cantidad de triples a dos de los mejores equipos
+de la conferencia este en esos años, demostrando su participación en
+partidos importantes.
+
+La mínima cantidad de triples que kobe le anoto a un equipo de la
+conferencia oeste es de, un triple convertido al equipo de Oklahoma City
+Thunders en el total de partidos jugados contra el equipo y la máxima
+cantidad de triples que anoto Kobe a un equipo de la conferencia oeste
+es de, 8 triples convertidos al equipo de Houston Rockers en el total de
+partidos jugados.
+
+En la conferencia oeste refiriendonos a los triples Kobe resalto más que
+en el este, queda demostrados con la máxima de triples que le anoto al
+poderoso equipo de Houston Rockers con un total de 8 triples.
+
+\subsection{\texorpdfstring{\textbf{Fotos}}{Fotos}}\label{fotos-3}
+
+\pandocbounded{\includegraphics[keepaspectratio]{https://www.bing.com/th/id/OIP.lWoH0OYKj2y2bNj-FSQa7wHaEK?w=250&h=211&c=8&rs=1&qlt=90&o=6&cb=thwsc4&dpr=1.3&pid=3.1&rm=2}},
+\pandocbounded{\includegraphics[keepaspectratio]{https://www.bing.com/th/id/OIP.7rXkwfuExAeLSyz398mb5gHaFj?w=245&h=211&c=8&rs=1&qlt=90&o=6&cb=thwsc4&dpr=1.3&pid=3.1&rm=2}},
+\pandocbounded{\includegraphics[keepaspectratio]{https://www.bing.com/th/id/OIP.gzooome5KS2obx1lyQT80gHaKI?w=160&h=211&c=8&rs=1&qlt=90&o=6&cb=thwsc4&dpr=1.3&pid=3.1&rm=2}}
+
+\pandocbounded{\includegraphics[keepaspectratio]{https://th.bing.com/th/id/OIP.flri8bzItKuJGcpFHo3Z9wHaEK?w=309&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3}},
+\pandocbounded{\includegraphics[keepaspectratio]{https://www.bing.com/th/id/OIP.NyZdLNzll8qFnGZ6Z1FznQHaEK?w=285&h=211&c=8&rs=1&qlt=90&o=6&cb=thwsc4&dpr=1.3&pid=3.1&rm=2}}
+
+\pandocbounded{\includegraphics[keepaspectratio]{https://www.bing.com/th/id/OIP.q9LrCdhCEdF4DBzQKdgjjQHaHa?w=203&h=211&c=8&rs=1&qlt=90&o=6&cb=thwsc4&dpr=1.3&pid=3.1&rm=2}},
+\includegraphics[width=0.7\linewidth,height=\textheight,keepaspectratio]{https://logo-marque.com/wp-content/uploads/2020/08/Houston-Rockets-Logo-2019-Pr\%C3\%A9sent.png}
+
+\subsection{Estadisticas de las actuaciones de Kobe contra los equipos
+de la
+NBA}\label{estadisticas-de-las-actuaciones-de-kobe-contra-los-equipos-de-la-nba}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{equipos\_este }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\StringTok{"ATL"}\NormalTok{, }\StringTok{"BOS"}\NormalTok{, }\StringTok{"NJN"}\NormalTok{, }\StringTok{"CHA"}\NormalTok{, }\StringTok{"CHI"}\NormalTok{, }\StringTok{"CLE"}\NormalTok{, }\StringTok{"DET"}\NormalTok{, }\StringTok{"IND"}\NormalTok{, }\StringTok{"MIA"}\NormalTok{, }\StringTok{"MIL"}\NormalTok{, }\StringTok{"NYK"}\NormalTok{, }\StringTok{"ORL"}\NormalTok{, }\StringTok{"PHI"}\NormalTok{, }\StringTok{"TOR"}\NormalTok{, }\StringTok{"WAS"}\NormalTok{)}
+\NormalTok{actuacion\_kobe }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\DecValTok{58}\NormalTok{, }\DecValTok{86}\NormalTok{, }\DecValTok{54}\NormalTok{, }\DecValTok{37}\NormalTok{, }\DecValTok{71}\NormalTok{, }\DecValTok{64}\NormalTok{, }\DecValTok{87}\NormalTok{, }\DecValTok{94}\NormalTok{, }\DecValTok{69}\NormalTok{, }\DecValTok{74}\NormalTok{, }\DecValTok{89}\NormalTok{, }\DecValTok{110}\NormalTok{, }\DecValTok{70}\NormalTok{, }\DecValTok{74}\NormalTok{, }\DecValTok{61}\NormalTok{ )}
+
+\NormalTok{kobe\_en\_el\_este }\OtherTok{\textless{}{-}} \FunctionTok{data.frame}\NormalTok{(equipos\_este, actuacion\_kobe)}
+
+\NormalTok{equipos\_oeste }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\StringTok{"DAL"}\NormalTok{, }\StringTok{"DEN"}\NormalTok{, }\StringTok{"GSW"}\NormalTok{, }\StringTok{"HOU"}\NormalTok{, }\StringTok{"LAC"}\NormalTok{, }\StringTok{"MEM"}\NormalTok{, }\StringTok{"MIN"}\NormalTok{, }\StringTok{"NOH"}\NormalTok{, }\StringTok{"OKC"}\NormalTok{, }\StringTok{"PHX"}\NormalTok{, }\StringTok{"POR"}\NormalTok{, }\StringTok{"SAC"}\NormalTok{, }\StringTok{"SAS"}\NormalTok{, }\StringTok{"UTA"}\NormalTok{)}
+\NormalTok{actuacion\_de\_kobe }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\DecValTok{113}\NormalTok{, }\DecValTok{164}\NormalTok{, }\DecValTok{111}\NormalTok{, }\DecValTok{145}\NormalTok{, }\DecValTok{146}\NormalTok{, }\DecValTok{127}\NormalTok{, }\DecValTok{147}\NormalTok{, }\DecValTok{130}\NormalTok{, }\DecValTok{117}\NormalTok{, }\DecValTok{162}\NormalTok{, }\DecValTok{162}\NormalTok{, }\DecValTok{150}\NormalTok{, }\DecValTok{99}\NormalTok{, }\DecValTok{74}\NormalTok{)}
+
+\NormalTok{kobe\_en\_el\_oeste }\OtherTok{\textless{}{-}} \FunctionTok{data.frame}\NormalTok{(equipos\_oeste, actuacion\_de\_kobe)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{kobe\_en\_el\_este}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##    equipos_este actuacion_kobe
+## 1           ATL             58
+## 2           BOS             86
+## 3           NJN             54
+## 4           CHA             37
+## 5           CHI             71
+## 6           CLE             64
+## 7           DET             87
+## 8           IND             94
+## 9           MIA             69
+## 10          MIL             74
+## 11          NYK             89
+## 12          ORL            110
+## 13          PHI             70
+## 14          TOR             74
+## 15          WAS             61
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{kobe\_en\_el\_oeste}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##    equipos_oeste actuacion_de_kobe
+## 1            DAL               113
+## 2            DEN               164
+## 3            GSW               111
+## 4            HOU               145
+## 5            LAC               146
+## 6            MEM               127
+## 7            MIN               147
+## 8            NOH               130
+## 9            OKC               117
+## 10           PHX               162
+## 11           POR               162
+## 12           SAC               150
+## 13           SAS                99
+## 14           UTA                74
+\end{verbatim}
+
+Ha continuación les presentare las estadística de las actuaciones que
+tuvo Kobe Bryant en los partidos contra cada equipo de la NBA
+separandolos por conferencias para una mayor claridad en los graficos y
+en el análisis de los datos.
+
+\subsubsection{Graficas de las actuaciones de Kobe contra los equipos de
+la
+NBA}\label{graficas-de-las-actuaciones-de-kobe-contra-los-equipos-de-la-nba}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{ggplot}\NormalTok{(}\AttributeTok{data =}\NormalTok{ kobe\_en\_el\_oeste, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ equipos\_oeste, }\AttributeTok{y =}\NormalTok{ actuacion\_de\_kobe, }\AttributeTok{fill =}\NormalTok{ equipos\_oeste)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_bar}\NormalTok{(}\AttributeTok{stat =} \StringTok{"identity"}\NormalTok{)}\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{title =} \StringTok{"ACTUACION "}\NormalTok{, }\AttributeTok{subtitle =} \StringTok{"de kobe en el oeste"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{theme}\NormalTok{(}\AttributeTok{plot.title =} \FunctionTok{element\_text}\NormalTok{(}\AttributeTok{size =} \DecValTok{25}\NormalTok{, }\AttributeTok{family =} \StringTok{"serif"}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{theme}\NormalTok{(}\AttributeTok{plot.subtitle =} \FunctionTok{element\_text}\NormalTok{(}\AttributeTok{size =} \DecValTok{15}\NormalTok{, }\AttributeTok{family =} \StringTok{"serif"}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{index_files/figure-latex/unnamed-chunk-11-1.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{ggplot}\NormalTok{(}\AttributeTok{data =}\NormalTok{ kobe\_en\_el\_este, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ equipos\_este, }\AttributeTok{y =}\NormalTok{ actuacion\_kobe, }\AttributeTok{fill =}\NormalTok{ equipos\_este)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_bar}\NormalTok{(}\AttributeTok{stat =} \StringTok{"identity"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{title =} \StringTok{"ACTUACION "}\NormalTok{, }\AttributeTok{subtitle =} \StringTok{"de kobe en el  este"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{theme}\NormalTok{(}\AttributeTok{plot.title =} \FunctionTok{element\_text}\NormalTok{(}\AttributeTok{size =} \DecValTok{25}\NormalTok{, }\AttributeTok{family =} \StringTok{"serif"}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{theme}\NormalTok{(}\AttributeTok{plot.subtitle =} \FunctionTok{element\_text}\NormalTok{(}\AttributeTok{size =} \DecValTok{15}\NormalTok{, }\AttributeTok{family =} \StringTok{"serif"}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{index_files/figure-latex/unnamed-chunk-11-2.pdf}}
+
+El análisis nos enseña que la media de puntos que tuvo Kobe contra los
+equipos de la conferencia este fue de, 73.2 puntos convertidos en el
+total de partidos contra cada equipo, su máximo anotación fue de 110
+puntos totales en todos los partidos contra el equipo Orlando Magic y su
+mínimo de anotación fue de 37 puntos totales en todos los partidos
+contra el equipo Challote Bobcats.
+
+la media de puntos que tuvo Kobe contra los equipos de la conferencia
+oeste fue de, 131,92 puntos convertidos en el total de partidos contra
+cada equipo, su máxima de anotación fue de 164 puntos totales en todos
+los partidos contra el equipo Denver Nuggets y su mínimo de anotación
+fue de 74 puntos totales en todos los partidos contra el equipo Utah
+Jazz.
+
+\subsection{Estadísticas de los porcentajes de acierto de
+Kobe}\label{estaduxedsticas-de-los-porcentajes-de-acierto-de-kobe}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{aciertos\_errores\_kobe }\OtherTok{\textless{}{-}}\NormalTok{ lakers }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{filter}\NormalTok{(player }\SpecialCharTok{==} \StringTok{"Kobe Bryant"}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{group\_by}\NormalTok{(result) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{summarise}\NormalTok{(}\AttributeTok{total =} \FunctionTok{n}\NormalTok{())}
+
+\NormalTok{porcentaje\_aciertos }\OtherTok{\textless{}{-}}\NormalTok{ aciertos\_errores\_kobe }\SpecialCharTok{\%\textgreater{}\%} 
+  \FunctionTok{group\_by}\NormalTok{(total) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{count}\NormalTok{() }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{ungroup}\NormalTok{() }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{porcentaje =}\NormalTok{ total }\SpecialCharTok{/} \FunctionTok{sum}\NormalTok{(total) }\SpecialCharTok{*} \DecValTok{100}\NormalTok{)}
+
+\NormalTok{resultados }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\StringTok{"sin lanzamiento"}\NormalTok{, }\StringTok{"errores"}\NormalTok{, }\StringTok{"aciertos"}\NormalTok{)}
+
+\NormalTok{data.aciertos }\OtherTok{\textless{}{-}} \FunctionTok{data.frame}\NormalTok{(porcentaje\_aciertos, resultados)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{data.aciertos}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##   total n porcentaje      resultados
+## 1   797 1   27.06282 sin lanzamiento
+## 2   942 1   31.98642         errores
+## 3  1206 1   40.95076        aciertos
+\end{verbatim}
+
+\subsubsection{Graficos de los porcentajes de aciertos de
+kobe}\label{graficos-de-los-porcentajes-de-aciertos-de-kobe}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{ggplot}\NormalTok{(}\AttributeTok{data =}\NormalTok{ data.aciertos,}
+       \FunctionTok{aes}\NormalTok{(}\AttributeTok{x =} \StringTok{""}\NormalTok{, }\AttributeTok{y =}\NormalTok{ porcentaje, }\AttributeTok{fill =}\NormalTok{ resultados)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_bar}\NormalTok{(}\AttributeTok{stat =} \StringTok{"identity"}\NormalTok{) }\SpecialCharTok{+} 
+  \FunctionTok{geom\_text}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{label =} \FunctionTok{paste0}\NormalTok{(}\FunctionTok{round}\NormalTok{(porcentaje,),}\StringTok{"\%"}\NormalTok{)),}
+            \AttributeTok{position =} \FunctionTok{position\_stack}\NormalTok{(}\AttributeTok{vjust =} \FloatTok{0.5}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{coord\_polar}\NormalTok{(}\AttributeTok{theta =} \StringTok{"y"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{theme\_void}\NormalTok{() }\SpecialCharTok{+} 
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{title =} \StringTok{"diferencia "}\NormalTok{, }\AttributeTok{subtitle =} \StringTok{"entre los aciertos y errores"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{theme}\NormalTok{(}\AttributeTok{plot.title =} \FunctionTok{element\_text}\NormalTok{(}\AttributeTok{size =} \DecValTok{25}\NormalTok{, }\AttributeTok{family =} \StringTok{"serif"}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{theme}\NormalTok{(}\AttributeTok{plot.subtitle =} \FunctionTok{element\_text}\NormalTok{(}\AttributeTok{size =} \DecValTok{15}\NormalTok{, }\AttributeTok{family =} \StringTok{"serif"}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{index_files/figure-latex/unnamed-chunk-14-1.pdf}}
+
+Kobe Bryant siendo un jugador importante cumplieando un roll como
+primera espada en el equipo de los Angeles Lakers tiene la
+responsabilidad más grande a la hora de las desiciones importantes del
+equipo teniendo que mantener una eficiencia implacable y eso fue lo que
+hizo sus estadísticas nos muestran que su porcentaje de tiro efectivo
+(que es la estadística que promedia todos los tipos de tiro que toma el
+jugador para ver su eficacia en la anotación de tres niveles), esta en
+un 41\% muy bueno para un jugador que tiene tannta participación
+ofensiva, erro el 32\% de los otros tiros que tomo y el otro 27\% de las
+veces no tomo la desición de que el fuera el que tomara el tiro un
+porcentaje bajo(no se pudo análisar la tendencia por la falta de datos
+en la data para dicho análisis importante), pero para la posición de
+escolta que era la que jugaba el esta en un buen promedio teniendo en
+conciencia que dicha época todavia se tenia el idealismo que los
+escoltas de los equipos eran lo que tenian el mayor arsenal ofensivo y
+las mejores capacidades en el rubro de la anotación.
+
+\subsection{\texorpdfstring{\textbf{Foto}}{Foto}}\label{foto-1}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio]{https://ep00.epimg.net/elpais/imagenes/2016/04/14/album/1460617063_189805_1460617184_album_normal.jpg}}
+\caption{Foto de Kobe bryant}
+\end{figure}
+
+\subsection{Comparación entre los tiros libres y el resto de tiros que
+tomo
+Kobe}\label{comparaciuxf3n-entre-los-tiros-libres-y-el-resto-de-tiros-que-tomo-kobe}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{otras\_estadisticas\_kobe }\OtherTok{\textless{}{-}}\NormalTok{lakers }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{filter}\NormalTok{(player }\SpecialCharTok{==} \StringTok{"Kobe Bryant"}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%}  
+  \FunctionTok{group\_by}\NormalTok{(etype) }\SpecialCharTok{\%\textgreater{}\%} 
+  \FunctionTok{summarise}\NormalTok{(}\AttributeTok{actions =} \FunctionTok{n}\NormalTok{())}
+
+\NormalTok{porcentaje\_de\_tiros }\OtherTok{\textless{}{-}}\NormalTok{ otras\_estadisticas\_kobe }\SpecialCharTok{\%\textgreater{}\%} 
+  \FunctionTok{filter}\NormalTok{(etype }\SpecialCharTok{==} \StringTok{"shot"}\SpecialCharTok{|}\NormalTok{ etype }\SpecialCharTok{==} \StringTok{"free throw"}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%} 
+  \FunctionTok{group\_by}\NormalTok{(etype, actions) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{count}\NormalTok{() }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{ungroup}\NormalTok{() }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{porcentaje =}\NormalTok{ actions }\SpecialCharTok{/} \FunctionTok{sum}\NormalTok{(actions) }\SpecialCharTok{*} \DecValTok{100}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\subsubsection{Graficos de la comparación de los tiros libres y el resto
+de tiros que tomo
+Kobe}\label{graficos-de-la-comparaciuxf3n-de-los-tiros-libres-y-el-resto-de-tiros-que-tomo-kobe}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{ggplot}\NormalTok{(}\AttributeTok{data =}\NormalTok{ porcentaje\_de\_tiros,}
+       \FunctionTok{aes}\NormalTok{(}\AttributeTok{x =} \StringTok{""}\NormalTok{, }\AttributeTok{y =}\NormalTok{ porcentaje, }\AttributeTok{fill =}\NormalTok{ etype)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_bar}\NormalTok{(}\AttributeTok{stat =} \StringTok{"identity"}\NormalTok{) }\SpecialCharTok{+} 
+  \FunctionTok{geom\_text}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{label =} \FunctionTok{paste0}\NormalTok{(}\FunctionTok{round}\NormalTok{(porcentaje,),}\StringTok{"\%"}\NormalTok{)),}
+            \AttributeTok{position =} \FunctionTok{position\_stack}\NormalTok{(}\AttributeTok{vjust =} \FloatTok{0.5}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{coord\_polar}\NormalTok{(}\AttributeTok{theta =} \StringTok{"y"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{theme\_void}\NormalTok{() }\SpecialCharTok{+} 
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{title =} \StringTok{"formas "}\NormalTok{, }\AttributeTok{subtitle =} \StringTok{"de como anoto kobe"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{theme}\NormalTok{(}\AttributeTok{plot.title =} \FunctionTok{element\_text}\NormalTok{(}\AttributeTok{size =} \DecValTok{25}\NormalTok{, }\AttributeTok{family =} \StringTok{"serif"}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{theme}\NormalTok{(}\AttributeTok{plot.subtitle =} \FunctionTok{element\_text}\NormalTok{(}\AttributeTok{size =} \DecValTok{15}\NormalTok{, }\AttributeTok{family =} \StringTok{"serif"}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{index_files/figure-latex/unnamed-chunk-16-1.pdf}}
+
+Logramos presenciar que el 25\% de los puntos de Kobe Bryant vinieron
+desde la linea del tiro libre y el resto de sus puntos vinieron desde
+otros tiros ya sea el tiro con giro, el tiro a pie firme, tiro en
+movimiento o bandejas entre otros tiros que Kobe tomo, que la anotación
+de un jugador tan bueno como Kobe venga con un 25\% desde el tiro libre
+nos dice mucho de la capacidad de Kobe para generar faltas teniendo en
+conciencia que la liga en esos años dejaba mucho más contacto y no se
+favorecia tanto a la ofensiva.
+
+\subsection{\texorpdfstring{\textbf{Foto}}{Foto}}\label{foto-2}
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio]{https://th.bing.com/th/id/R.d012b3d182cb56f68413728ff4610d75?rik=69SV8vA94a2TJA&riu=http\%3a\%2f\%2festaticos03.marca.com\%2falbumes\%2f2015\%2f05\%2f23\%2f2015_nba_kobe\%2f1432370657_extras_albumes_0_980.jpg&ehk=lGPOVvwetx0E9\%2bCioVnMUCFsgrUW2ZEzXSiiAEzdej8\%3d&risl=&pid=ImgRaw&r=0}}
+\caption{Foto de Kobe Bryant lanzando un tiro libre}
+\end{figure}
+
+\end{document}

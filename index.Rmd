@@ -13,9 +13,7 @@ output:
     highlight: kate
     df_print: paged
     code_folding: hide
-  pdf_document:
-    toc: true
-    toc_depth: '3'
+
 ---
 
 Los datos y la información del análisis a continuación, fueron extraidos del siguiente DataFrame, la data no presenta algunos datos fundamentales para este estudio, por ejemplo, asistencias, cantidad de partidos, más estadísticas defensivas, condiciones externas al juego que influencia en los resultados totales, puntuación totales de los partidos, tipos de estrategias, partidos totales jugados contra cada equipo, etc
